@@ -267,7 +267,7 @@ function freq(f){return f>=1000? de(f/1000,3)+" kHz" : de(f,2)+" Hz";}
 
 /* ---------- Rundung prüfen ---------- */
 function nkText(d){return d===0?"ganze Zahl":d===1?"1 Nachkommastelle":d+" Nachkommastellen";}
-function gerundetOk(v,l,d){const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}  /* ±1 in der letzten Stelle wegen Rundung der Zwischenwerte */
+function gerundetOk(v,l,d,weit){if(d===0&&!weit&&Math.abs(l-Math.round(l))<1e-6)return Math.abs(v-Math.round(l))<1e-6; /* genau ganze Ergebnisse (Stück, Kanal, MHz) ohne Toleranz */ const e=Math.pow(10,-d),lr=Math.round(l/e)*e;return Math.abs(v-lr)<=e*1.0001;}  /* ±1 in der letzten Stelle wegen Rundung der Zwischenwerte */
 function nkVon(f){if(f.nk!==undefined)return f.nk;const t=String(f.l).split(".")[1];return t?Math.min(t.length,3):0;}
 function nkTrainer(t){if(t.nk!==undefined)return t.nk;return Math.abs(t.l-Math.round(t.l))<1e-9?0:2;}
 
